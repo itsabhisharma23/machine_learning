@@ -20,7 +20,7 @@ class randomizedSVD:
         Function to apply randomized SVD
         """
         rng = np.random.default_rng(seed = 7)
-        m,n = A.shape
+        m,n = self.A.shape
         p = 10 # oversampling buffer
         target_dim = min(self.rank + p , n)
         # Generate the random matrix of shape n x target_dim
