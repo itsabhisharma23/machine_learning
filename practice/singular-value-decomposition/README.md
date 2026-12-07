@@ -219,5 +219,4 @@ The error ratio is ‖A − A_rSVD‖ / ‖A − A_exact‖; 1.0 is optimal.
 - **Power iterations** fix slow decay. Replacing `Y = A @ Omega` with a few rounds of `Y = A @ (A.T @ Y)`, with a QR step between rounds to keep the numbers stable, raises the singular values to a higher power and makes the top directions stand out. One or two rounds usually help a lot. scikit-learn's `randomized_svd` does this by default.
 - **Results depend on the random seed.** `apply` fixes `seed=7`, so runs are repeatable; a different seed gives slightly different approximations.
 - **Signs are arbitrary**, as with any SVD.
-- **`A.shape` on line 23 reads the global `A`.** It should be `self.A.shape`. As written, the class only works inside the script's own `__main__` block; importing it from another file raises `NameError: name 'A' is not defined`.
 - In practice, use `sklearn.utils.extmath.randomized_svd`, or `TruncatedSVD` / `PCA(svd_solver="randomized")`.
